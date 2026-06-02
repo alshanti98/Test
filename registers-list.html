@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wateen POS · Registers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800&display=swap" rel="stylesheet" />
+<style>
+/* =========================================================================
+   WATEEN DESIGN SYSTEM — TOKENS  (shared with Register Details)
+   Primary #52006A · Secondary #FF8C29 · Nunito · 8px spacing grid
+   ========================================================================= */
+:root{
+  --wt-primary:#52006A; --wt-primary-95:#6C2680; --wt-primary-90:#7A3A8C; --wt-primary-3:#F9F7FA;
+  --wt-secondary:#FF8C29;
+  --wt-bg:#F4F4F4; --wt-surface:#FFFFFF; --wt-surface-2:#FCFCFC; --wt-surface-3:#F5F5F5;
+  --wt-text:#1F1F1F; --wt-text-2:#525252; --wt-text-muted:#949494;
+  --wt-border:#E7E7E7; --wt-field-border:#D9D9D9; --wt-field-bg:#FFFFFF;
+  --wt-success:#1F9254; --wt-success-bg:#E6F4EC;
+  --wt-neutral:#6B7280; --wt-neutral-bg:#F0F0F0;
+  --wt-amber:#B45309; --wt-amber-bg:#FDF0E2;
+  --wt-danger:#E81C1D;
+  --wt-sidebar-top:#52006A; --wt-sidebar-bottom:#3A004C; --wt-sidebar-text:#E9D9EE; --wt-sidebar-muted:#B79AC2;
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-8:32px;
+  --radius:4px; --radius-lg:8px; --radius-card:12px;
+  --shadow-sm:0 1px 2px rgba(16,24,40,.06);
+  --shadow-card:0 1px 3px rgba(16,24,40,.08),0 1px 2px rgba(16,24,40,.04);
+  --shadow-pop:0 8px 24px rgba(16,24,40,.12);
+  --font:'Nunito',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+[data-theme="dark"]{
+  --wt-bg:#1D2125; --wt-surface:#22272B; --wt-surface-2:#272D32; --wt-surface-3:#2A3036;
+  --wt-text:#E6E8EA; --wt-text-2:#B6BCC2; --wt-text-muted:#8A9197;
+  --wt-border:#333A41; --wt-field-border:#3A424A; --wt-field-bg:#1A1E22;
+  --wt-primary-3:#2A2030;
+  --wt-success-bg:#143324; --wt-neutral-bg:#2A3036; --wt-amber-bg:#3A2A18;
+  --shadow-card:0 1px 3px rgba(0,0,0,.4); --shadow-pop:0 8px 24px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{font-family:var(--font);background:var(--wt-bg);color:var(--wt-text);-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.4;letter-spacing:-.1px;}
+button{font-family:inherit;cursor:pointer;}
+svg{display:block;flex:none;}
+a{color:inherit;text-decoration:none;}
+
+/* ===== APP SHELL ===== */
+.wt-app{display:flex;min-height:100vh;}
+
+/* Sidebar */
+.wt-sidebar{width:200px;flex:none;background:linear-gradient(180deg,var(--wt-sidebar-top),var(--wt-sidebar-bottom));color:var(--wt-sidebar-text);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.wt-sidebar__logo{height:60px;display:flex;align-items:center;padding:0 var(--s-6);font-weight:800;font-size:22px;letter-spacing:.5px;color:#fff;}
+.wt-sidebar__logo span{color:var(--wt-secondary);}
+.wt-sidebar__nav{padding:var(--s-2) var(--s-3);display:flex;flex-direction:column;gap:2px;}
+.wt-nav__item{display:flex;align-items:center;gap:var(--s-3);padding:10px var(--s-3);border-radius:var(--radius-lg);color:var(--wt-sidebar-text);font-size:14px;font-weight:600;white-space:nowrap;border:none;background:none;width:100%;transition:background .15s;}
+.wt-nav__item:hover{background:rgba(255,255,255,.08);}
+.wt-nav__item .chev{margin-left:auto;opacity:.7;transition:transform .2s;}
+.wt-nav__item--open .chev{transform:rotate(180deg);}
+.wt-nav__item--group-active{background:var(--wt-secondary);color:#fff;}
+.wt-nav__sub{display:flex;flex-direction:column;gap:2px;padding:2px 0 4px 0;}
+.wt-nav__subitem{display:flex;align-items:center;gap:var(--s-2);padding:8px var(--s-3) 8px 40px;border-radius:var(--radius-lg);color:var(--wt-sidebar-muted);font-size:13px;font-weight:600;position:relative;}
+.wt-nav__subitem:hover{color:#fff;background:rgba(255,255,255,.06);}
+.wt-nav__subitem--active{color:#fff;background:rgba(255,255,255,.10);}
+.wt-nav__subitem--active::before{content:"";position:absolute;left:18px;top:50%;transform:translateY(-50%);width:3px;height:16px;border-radius:2px;background:var(--wt-secondary);}
+
+/* Main */
+.wt-main{flex:1;min-width:0;display:flex;flex-direction:column;}
+
+/* Navbar */
+.wt-navbar{height:60px;flex:none;background:var(--wt-surface);border-bottom:1px solid var(--wt-border);display:flex;align-items:center;gap:var(--s-4);padding:0 var(--s-6);}
+.wt-search{flex:1;max-width:480px;height:40px;display:flex;align-items:center;gap:var(--s-2);background:var(--wt-surface-3);border:1px solid var(--wt-border);border-radius:var(--radius-lg);padding:0 var(--s-3);color:var(--wt-text-muted);}
+.wt-search input{border:none;background:none;outline:none;flex:1;font-family:inherit;font-size:14px;color:var(--wt-text);}
+.wt-navbar__spacer{flex:1;}
+.wt-navbar__actions{display:flex;align-items:center;gap:var(--s-4);}
+.wt-iconbtn{position:relative;width:40px;height:40px;border-radius:var(--radius-lg);border:none;background:transparent;color:var(--wt-text-2);display:flex;align-items:center;justify-content:center;}
+.wt-iconbtn:hover{background:var(--wt-surface-3);}
+.wt-badge-dot{position:absolute;top:5px;right:5px;min-width:16px;height:16px;padding:0 4px;background:var(--wt-danger);color:#fff;border-radius:8px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--wt-surface);}
+.wt-flag{height:26px;padding:0 8px;border-radius:var(--radius);background:#0E5C2F;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;}
+.wt-user{display:flex;align-items:center;gap:var(--s-2);padding-left:var(--s-2);}
+.wt-user__avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#7A3A8C,#52006A);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;}
+.wt-user__name{font-size:14px;font-weight:700;line-height:1.1;}
+.wt-user__role{font-size:12px;color:var(--wt-text-muted);}
+
+/* ===== BUTTONS XS ===== */
+.wt-btn{height:36px;padding:0 14px;border-radius:var(--radius);display:inline-flex;align-items:center;gap:var(--s-2);font-size:14px;font-weight:700;border:1px solid transparent;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,opacity .15s;}
+.wt-btn--ghost{background:var(--wt-surface);border-color:var(--wt-field-border);color:var(--wt-text);}
+.wt-btn--ghost:hover{background:var(--wt-surface-3);}
+.wt-btn--text{background:transparent;border-color:transparent;color:var(--wt-primary-95);}
+[data-theme="dark"] .wt-btn--text{color:#C99BD8;}
+.wt-btn--text:hover{background:var(--wt-primary-3);}
+.wt-btn--primary{background:var(--wt-primary);color:#fff;}
+.wt-btn--primary:hover{background:var(--wt-primary-95);}
+.wt-btn--sm{height:32px;padding:0 12px;font-size:13px;}
+
+/* ===== PAGE / TOOLBAR ===== */
+.wt-content{padding:var(--s-6);flex:1;}
+.wt-page{max-width:1240px;margin:0 auto;}
+.wt-breadcrumb{display:flex;align-items:center;gap:var(--s-2);font-size:12px;font-weight:600;color:var(--wt-text-muted);}
+.wt-breadcrumb b{color:var(--wt-text-2);font-weight:600;}
+.wt-pagehead{display:flex;align-items:flex-end;gap:var(--s-4);margin:var(--s-3) 0 var(--s-5);}
+.wt-pagehead h1{margin:0;font-size:22px;font-weight:800;display:flex;align-items:center;gap:var(--s-3);}
+.wt-count{font-size:13px;font-weight:700;color:var(--wt-text-2);background:var(--wt-surface-3);border:1px solid var(--wt-border);border-radius:999px;padding:2px 10px;}
+.wt-pagehead p{margin:4px 0 0;font-size:13px;color:var(--wt-text-muted);}
+.wt-pagehead__spacer{flex:1;}
+.wt-pagehead__actions{display:flex;align-items:center;gap:var(--s-2);}
+
+/* Card + toolbar */
+.wt-card{background:var(--wt-surface);border:1px solid var(--wt-border);border-radius:var(--radius-card);box-shadow:var(--shadow-card);overflow:hidden;}
+.wt-toolbar{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-4) var(--s-5);border-bottom:1px solid var(--wt-border);}
+.wt-toolbar .wt-search{flex:0 1 320px;max-width:320px;background:var(--wt-surface);}
+.wt-toolbar__spacer{flex:1;}
+.wt-select{height:36px;border:1px solid var(--wt-field-border);border-radius:var(--radius);background:var(--wt-field-bg);color:var(--wt-text);font-family:inherit;font-size:14px;font-weight:600;padding:0 34px 0 12px;outline:none;appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23949494' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");background-repeat:no-repeat;background-position:right 12px center;}
+.wt-select:hover{border-color:#B9B0C0;}
+
+/* ===== TABLE ===== */
+.wt-table-wrap{width:100%;overflow-x:auto;}
+.wt-table{width:100%;border-collapse:collapse;font-size:14px;min-width:980px;}
+.wt-table thead th{
+  text-align:left;font-size:12px;font-weight:700;letter-spacing:.3px;color:var(--wt-text-muted);
+  background:var(--wt-surface-2);border-bottom:1px solid var(--wt-border);
+  padding:12px var(--s-4);white-space:nowrap;text-transform:uppercase;
+}
+.wt-table tbody td{padding:14px var(--s-4);border-bottom:1px solid var(--wt-border);vertical-align:middle;color:var(--wt-text-2);}
+.wt-table tbody tr:last-child td{border-bottom:none;}
+.wt-table tbody tr{transition:background .12s;}
+.wt-table tbody tr:hover{background:var(--wt-primary-3);}
+.wt-col-check{width:44px;}
+.wt-col-actions{width:56px;text-align:right;}
+
+/* register name cell */
+.wt-reg{display:flex;align-items:center;gap:var(--s-3);}
+.wt-reg__ic{width:36px;height:36px;border-radius:8px;flex:none;background:var(--wt-primary-3);color:var(--wt-primary);display:flex;align-items:center;justify-content:center;}
+[data-theme="dark"] .wt-reg__ic{color:#C99BD8;}
+.wt-reg__name{font-weight:700;color:var(--wt-text);}
+.wt-reg__code{font-size:12px;font-weight:600;color:var(--wt-text-muted);}
+.wt-muted{color:var(--wt-text-muted);}
+
+/* checkbox */
+.wt-check{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:4px;border:1.5px solid var(--wt-field-border);background:var(--wt-field-bg);position:relative;flex:none;cursor:pointer;transition:background .15s,border-color .15s;vertical-align:middle;}
+.wt-check:checked{background:var(--wt-primary);border-color:var(--wt-primary);}
+.wt-check:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);}
+
+/* status pill */
+.wt-pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;}
+.wt-pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+.wt-pill--active{background:var(--wt-success-bg);color:var(--wt-success);}
+.wt-pill--inactive{background:var(--wt-neutral-bg);color:var(--wt-neutral);}
+.wt-pill--maint{background:var(--wt-amber-bg);color:var(--wt-amber);}
+
+/* kebab */
+.wt-kebab{width:32px;height:32px;border-radius:var(--radius);border:none;background:transparent;color:var(--wt-text-muted);display:inline-flex;align-items:center;justify-content:center;}
+.wt-kebab:hover{background:var(--wt-surface-3);color:var(--wt-text);}
+
+/* footer / pagination */
+.wt-tablefoot{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-3) var(--s-5);border-top:1px solid var(--wt-border);}
+.wt-tablefoot .info{font-size:13px;color:var(--wt-text-muted);}
+.wt-tablefoot__spacer{flex:1;}
+.wt-pager{display:flex;align-items:center;gap:4px;}
+.wt-pager button{min-width:32px;height:32px;padding:0 8px;border:1px solid var(--wt-field-border);background:var(--wt-surface);border-radius:var(--radius);font-size:13px;font-weight:700;color:var(--wt-text-2);}
+.wt-pager button:hover:not(:disabled){background:var(--wt-surface-3);}
+.wt-pager button[aria-current="true"]{background:var(--wt-primary);border-color:var(--wt-primary);color:#fff;}
+.wt-pager button:disabled{opacity:.45;cursor:not-allowed;}
+</style>
+</head>
+<body>
+<div class="wt-app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="wt-sidebar">
+    <div class="wt-sidebar__logo">Wat<span>ee</span>n</div>
+    <nav class="wt-sidebar__nav">
+      <a class="wt-nav__item" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+      <button class="wt-nav__item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l2 13h11l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>Procurement<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+      <button class="wt-nav__item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h13M7 7l3-3M7 7l3 3M17 17H4M17 17l-3-3M17 17l-3 3"/></svg>Transactions<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+      <button class="wt-nav__item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Catalog<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+      <a class="wt-nav__item" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v6l9 4 9-4V7"/></svg>Suppliers</a>
+      <a class="wt-nav__item" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>CRM</a>
+      <button class="wt-nav__item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="5" rx="1"/><path d="M12 8v4M6 21v-4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M6 21h12"/></svg>Hierarchy<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+
+      <button class="wt-nav__item wt-nav__item--group-active wt-nav__item--open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>POS<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+      <div class="wt-nav__sub">
+        <a class="wt-nav__subitem" href="#">Interface</a>
+        <a class="wt-nav__subitem" href="#">Printers</a>
+        <a class="wt-nav__subitem" href="#">Payment Methods</a>
+        <a class="wt-nav__subitem wt-nav__subitem--active" href="#">Registers</a>
+      </div>
+
+      <a class="wt-nav__item" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Users</a>
+      <a class="wt-nav__item" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h14v18l-7-4-7 4V3z"/></svg>Reports</a>
+    </nav>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="wt-main">
+
+    <!-- Navbar -->
+    <header class="wt-navbar">
+      <div class="wt-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" placeholder="Search…" aria-label="Search" />
+      </div>
+      <div class="wt-navbar__spacer"></div>
+      <div class="wt-navbar__actions">
+        <span class="wt-flag">KSA</span>
+        <button class="wt-iconbtn" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span class="wt-badge-dot">9+</span></button>
+        <button class="wt-iconbtn" aria-label="Messages"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="wt-badge-dot">9+</span></button>
+        <button class="wt-iconbtn" id="themeToggle" aria-label="Toggle theme" title="Toggle light / dark">
+          <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <div class="wt-user">
+          <div class="wt-user__avatar">AA</div>
+          <div><div class="wt-user__name">Ahmed Alshanti</div><div class="wt-user__role">Admin</div></div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="wt-content">
+      <div class="wt-page">
+
+        <div class="wt-breadcrumb"><b>POS Setup</b><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg><b>Registers</b></div>
+
+        <div class="wt-pagehead">
+          <div>
+            <h1>Registers <span class="wt-count">6</span></h1>
+            <p>POS terminals registered to this location. Select a register to configure it.</p>
+          </div>
+          <div class="wt-pagehead__spacer"></div>
+          <div class="wt-pagehead__actions">
+            <button class="wt-btn wt-btn--ghost"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8H3M16 12H8M14 16h-4"/></svg>Filters</button>
+            <button class="wt-btn wt-btn--primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>New register</button>
+          </div>
+        </div>
+
+        <section class="wt-card">
+
+          <!-- Toolbar -->
+          <div class="wt-toolbar">
+            <div class="wt-search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" placeholder="Search registers…" aria-label="Search registers" />
+            </div>
+            <div class="wt-toolbar__spacer"></div>
+            <select class="wt-select" aria-label="Filter by location"><option>All locations</option><option>Lucas 2 — Main Floor</option><option>Lucas 1 — Mezzanine</option><option>Warehouse — Counter</option></select>
+            <select class="wt-select" aria-label="Filter by status"><option>All statuses</option><option>Active</option><option>Inactive</option><option>Maintenance</option></select>
+          </div>
+
+          <!-- Table -->
+          <div class="wt-table-wrap">
+            <table class="wt-table">
+              <thead>
+                <tr>
+                  <th class="wt-col-check"><input class="wt-check" type="checkbox" id="checkAll" aria-label="Select all" /></th>
+                  <th>Register</th>
+                  <th>Location</th>
+                  <th>POS mode</th>
+                  <th>Custom Menu</th>
+                  <th>Interface</th>
+                  <th>Status</th>
+                  <th>Last active</th>
+                  <th class="wt-col-actions"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input class="wt-check row-check" type="checkbox" aria-label="Select POS 1" /></td>
+                  <td><a class="wt-reg" href="register-details.html"><span class="wt-reg__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><span class="wt-reg__name">POS 1</span><br/><span class="wt-reg__code">RG-001</span></span></a></td>
+                  <td>Lucas 2 — Main Floor</td>
+                  <td>Table Service</td>
+                  <td>Default</td>
+                  <td>iPad</td>
+                  <td><span class="wt-pill wt-pill--active"><span class="dot"></span>Active</span></td>
+                  <td class="wt-muted">2 min ago</td>
+                  <td class="wt-col-actions"><button class="wt-kebab" aria-label="Row actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button></td>
+                </tr>
+                <tr>
+                  <td><input class="wt-check row-check" type="checkbox" aria-label="Select POS 2" /></td>
+                  <td><a class="wt-reg" href="register-details.html"><span class="wt-reg__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><span class="wt-reg__name">POS 2</span><br/><span class="wt-reg__code">RG-002</span></span></a></td>
+                  <td>Lucas 2 — Main Floor</td>
+                  <td>Quick Service</td>
+                  <td>Breakfast</td>
+                  <td>iPad</td>
+                  <td><span class="wt-pill wt-pill--active"><span class="dot"></span>Active</span></td>
+                  <td class="wt-muted">5 min ago</td>
+                  <td class="wt-col-actions"><button class="wt-kebab" aria-label="Row actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button></td>
+                </tr>
+                <tr>
+                  <td><input class="wt-check row-check" type="checkbox" aria-label="Select POS 3" /></td>
+                  <td><a class="wt-reg" href="register-details.html"><span class="wt-reg__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><span class="wt-reg__name">POS 3</span><br/><span class="wt-reg__code">RG-003</span></span></a></td>
+                  <td>Lucas 1 — Mezzanine</td>
+                  <td>Retail</td>
+                  <td class="wt-muted">—</td>
+                  <td>Android tablet</td>
+                  <td><span class="wt-pill wt-pill--inactive"><span class="dot"></span>Inactive</span></td>
+                  <td class="wt-muted">3 days ago</td>
+                  <td class="wt-col-actions"><button class="wt-kebab" aria-label="Row actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button></td>
+                </tr>
+                <tr>
+                  <td><input class="wt-check row-check" type="checkbox" aria-label="Select Bar 1" /></td>
+                  <td><a class="wt-reg" href="register-details.html"><span class="wt-reg__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><span class="wt-reg__name">Bar 1</span><br/><span class="wt-reg__code">RG-004</span></span></a></td>
+                  <td>Lucas 2 — Main Floor</td>
+                  <td>Quick Service</td>
+                  <td>Bar</td>
+                  <td>Desktop terminal</td>
+                  <td><span class="wt-pill wt-pill--maint"><span class="dot"></span>Maintenance</span></td>
+                  <td class="wt-muted">1 hour ago</td>
+                  <td class="wt-col-actions"><button class="wt-kebab" aria-label="Row actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button></td>
+                </tr>
+                <tr>
+                  <td><input class="wt-check row-check" type="checkbox" aria-label="Select Drive-thru" /></td>
+                  <td><a class="wt-reg" href="register-details.html"><span class="wt-reg__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><span class="wt-reg__name">Drive-thru</span><br/><span class="wt-reg__code">RG-005</span></span></a></td>
+                  <td>Lucas 1 — Mezzanine</td>
+                  <td>Drive-thru</td>
+                  <td>Dinner</td>
+                  <td>iPad</td>
+                  <td><span class="wt-pill wt-pill--active"><span class="dot"></span>Active</span></td>
+                  <td class="wt-muted">Just now</td>
+                  <td class="wt-col-actions"><button class="wt-kebab" aria-label="Row actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button></td>
+                </tr>
+                <tr>
+                  <td><input class="wt-check row-check" type="checkbox" aria-label="Select Warehouse" /></td>
+                  <td><a class="wt-reg" href="register-details.html"><span class="wt-reg__ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><span class="wt-reg__name">Warehouse</span><br/><span class="wt-reg__code">RG-006</span></span></a></td>
+                  <td>Warehouse — Counter</td>
+                  <td>Retail</td>
+                  <td class="wt-muted">—</td>
+                  <td>Desktop terminal</td>
+                  <td><span class="wt-pill wt-pill--inactive"><span class="dot"></span>Inactive</span></td>
+                  <td class="wt-muted">2 weeks ago</td>
+                  <td class="wt-col-actions"><button class="wt-kebab" aria-label="Row actions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Footer / pagination -->
+          <div class="wt-tablefoot">
+            <span class="info">Showing <b>1–6</b> of <b>6</b> registers</span>
+            <div class="wt-tablefoot__spacer"></div>
+            <div class="wt-pager">
+              <button disabled aria-label="Previous">‹</button>
+              <button aria-current="true">1</button>
+              <button aria-label="Next">›</button>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+/* select-all */
+(function(){
+  const all = document.getElementById('checkAll');
+  const rows = Array.from(document.querySelectorAll('.row-check'));
+  all.addEventListener('change', () => rows.forEach(r => r.checked = all.checked));
+  rows.forEach(r => r.addEventListener('change', () => {
+    all.checked = rows.every(x => x.checked);
+    all.indeterminate = !all.checked && rows.some(x => x.checked);
+  }));
+})();
+/* theme toggle */
+(function(){
+  const root = document.documentElement, btn = document.getElementById('themeToggle'), icon = document.getElementById('themeIcon');
+  const sun = "<circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19'/>";
+  const moon = "<path d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/>";
+  btn.addEventListener('click', () => {
+    const dark = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    icon.innerHTML = dark ? moon : sun;
+  });
+})();
+</script>
+</body>
+</html>
