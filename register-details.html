@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wateen POS · Register Details</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800&display=swap" rel="stylesheet" />
+<style>
+/* =========================================================================
+   WATEEN DESIGN SYSTEM — TOKENS
+   Primary #52006A · Secondary #FF8C29 · Nunito · 8px spacing grid
+   ========================================================================= */
+:root{
+  /* brand */
+  --wt-primary:#52006A;
+  --wt-primary-95:#6C2680;
+  --wt-primary-90:#7A3A8C;
+  --wt-primary-3:#F9F7FA;
+  --wt-secondary:#FF8C29;
+
+  /* dashboard surfaces (light) */
+  --wt-bg:#F4F4F4;
+  --wt-surface:#FFFFFF;
+  --wt-surface-2:#FCFCFC;       /* Gray/Header */
+  --wt-surface-3:#F5F5F5;       /* Gray/5 */
+
+  /* text */
+  --wt-text:#1F1F1F;            /* Field-Label */
+  --wt-text-2:#525252;
+  --wt-text-muted:#949494;      /* Placeholder */
+
+  /* lines / fields */
+  --wt-border:#E7E7E7;
+  --wt-field-border:#D9D9D9;
+  --wt-field-bg:#FFFFFF;
+
+  /* status */
+  --wt-success:#1F9254;
+  --wt-success-bg:#E6F4EC;
+  --wt-danger:#E81C1D;
+
+  /* sidebar (brand, constant in both themes) */
+  --wt-sidebar-top:#52006A;
+  --wt-sidebar-bottom:#3A004C;
+  --wt-sidebar-text:#E9D9EE;
+  --wt-sidebar-muted:#B79AC2;
+
+  /* spacing — 8px grid */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-8:32px;
+  --radius:4px;          /* Button-radius */
+  --radius-lg:8px;
+  --radius-card:12px;
+
+  --shadow-sm:0 1px 2px rgba(16,24,40,.06);
+  --shadow-card:0 1px 3px rgba(16,24,40,.08),0 1px 2px rgba(16,24,40,.04);
+  --shadow-pop:0 8px 24px rgba(16,24,40,.12);
+
+  --font:'Nunito',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+[data-theme="dark"]{
+  --wt-bg:#1D2125;
+  --wt-surface:#22272B;
+  --wt-surface-2:#272D32;
+  --wt-surface-3:#2A3036;
+
+  --wt-text:#E6E8EA;
+  --wt-text-2:#B6BCC2;
+  --wt-text-muted:#8A9197;
+
+  --wt-border:#333A41;
+  --wt-field-border:#3A424A;
+  --wt-field-bg:#1A1E22;
+
+  --wt-primary-3:#2A2030;       /* tinted active row */
+  --wt-success-bg:#143324;
+
+  --shadow-card:0 1px 3px rgba(0,0,0,.4);
+  --shadow-pop:0 8px 24px rgba(0,0,0,.5);
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:var(--font);
+  background:var(--wt-bg);
+  color:var(--wt-text);
+  -webkit-font-smoothing:antialiased;
+  font-size:14px;
+  line-height:1.4;
+  letter-spacing:-.1px;
+}
+button{font-family:inherit;cursor:pointer;}
+svg{display:block;flex:none;}
+
+/* =========================================================================
+   APP SHELL
+   ========================================================================= */
+.wt-app{display:flex;min-height:100vh;}
+
+/* ---------- Sidebar ---------- */
+.wt-sidebar{
+  width:200px;flex:none;
+  background:linear-gradient(180deg,var(--wt-sidebar-top),var(--wt-sidebar-bottom));
+  color:var(--wt-sidebar-text);
+  display:flex;flex-direction:column;
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+.wt-sidebar__logo{
+  height:60px;display:flex;align-items:center;padding:0 var(--s-6);
+  font-weight:800;font-size:22px;letter-spacing:.5px;color:#fff;
+}
+.wt-sidebar__logo span{color:var(--wt-secondary);}
+.wt-sidebar__nav{padding:var(--s-2) var(--s-3);display:flex;flex-direction:column;gap:2px;}
+.wt-nav__item{
+  display:flex;align-items:center;gap:var(--s-3);
+  padding:10px var(--s-3);border-radius:var(--radius-lg);
+  color:var(--wt-sidebar-text);font-size:14px;font-weight:600;
+  text-decoration:none;white-space:nowrap;border:none;background:none;width:100%;
+  transition:background .15s;
+}
+.wt-nav__item:hover{background:rgba(255,255,255,.08);}
+.wt-nav__item .chev{margin-left:auto;opacity:.7;transition:transform .2s;}
+.wt-nav__item--open .chev{transform:rotate(180deg);}
+.wt-nav__item--group-active{background:var(--wt-secondary);color:#fff;}
+.wt-nav__sub{display:flex;flex-direction:column;gap:2px;padding:2px 0 4px 0;}
+.wt-nav__subitem{
+  display:flex;align-items:center;gap:var(--s-2);
+  padding:8px var(--s-3) 8px 40px;border-radius:var(--radius-lg);
+  color:var(--wt-sidebar-muted);font-size:13px;font-weight:600;
+  text-decoration:none;position:relative;
+}
+.wt-nav__subitem:hover{color:#fff;background:rgba(255,255,255,.06);}
+.wt-nav__subitem--active{
+  color:#fff;background:rgba(255,255,255,.10);
+}
+.wt-nav__subitem--active::before{
+  content:"";position:absolute;left:18px;top:50%;transform:translateY(-50%);
+  width:3px;height:16px;border-radius:2px;background:var(--wt-secondary);
+}
+
+/* ---------- Main column ---------- */
+.wt-main{flex:1;min-width:0;display:flex;flex-direction:column;}
+
+/* Navbar */
+.wt-navbar{
+  height:60px;flex:none;background:var(--wt-surface);
+  border-bottom:1px solid var(--wt-border);
+  display:flex;align-items:center;gap:var(--s-4);padding:0 var(--s-6);
+}
+.wt-search{
+  flex:1;max-width:480px;height:40px;display:flex;align-items:center;gap:var(--s-2);
+  background:var(--wt-surface-3);border:1px solid var(--wt-border);
+  border-radius:var(--radius-lg);padding:0 var(--s-3);color:var(--wt-text-muted);
+}
+.wt-search input{
+  border:none;background:none;outline:none;flex:1;font-family:inherit;
+  font-size:14px;color:var(--wt-text);
+}
+.wt-navbar__spacer{flex:1;}
+.wt-navbar__actions{display:flex;align-items:center;gap:var(--s-4);}
+.wt-iconbtn{
+  position:relative;width:40px;height:40px;border-radius:var(--radius-lg);
+  border:none;background:transparent;color:var(--wt-text-2);
+  display:flex;align-items:center;justify-content:center;
+}
+.wt-iconbtn:hover{background:var(--wt-surface-3);}
+.wt-badge-dot{
+  position:absolute;top:5px;right:5px;min-width:16px;height:16px;padding:0 4px;
+  background:var(--wt-danger);color:#fff;border-radius:8px;
+  font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--wt-surface);
+}
+.wt-flag{
+  height:26px;padding:0 8px;border-radius:var(--radius);background:#0E5C2F;
+  color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;
+}
+.wt-user{display:flex;align-items:center;gap:var(--s-2);padding-left:var(--s-2);}
+.wt-user__avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,#7A3A8C,#52006A);
+  color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;
+}
+.wt-user__name{font-size:14px;font-weight:700;line-height:1.1;}
+.wt-user__role{font-size:12px;color:var(--wt-text-muted);}
+
+/* Workspace bar */
+.wt-workbar{
+  flex:none;background:var(--wt-surface);border-bottom:1px solid var(--wt-border);
+  padding:var(--s-3) var(--s-6);display:flex;align-items:center;gap:var(--s-4);
+}
+.wt-workbar__chip{
+  width:44px;height:44px;border-radius:10px;flex:none;
+  background:var(--wt-primary-3);color:var(--wt-primary);
+  display:flex;align-items:center;justify-content:center;
+}
+[data-theme="dark"] .wt-workbar__chip{color:#C99BD8;}
+.wt-workbar__id{min-width:0;}
+.wt-breadcrumb{
+  display:flex;align-items:center;gap:var(--s-2);
+  font-size:12px;font-weight:600;color:var(--wt-text-muted);
+}
+.wt-breadcrumb b{color:var(--wt-text-2);font-weight:600;}
+.wt-worktitle{display:flex;align-items:center;gap:var(--s-3);margin-top:2px;}
+.wt-worktitle h1{
+  margin:0;font-size:18px;font-weight:800;color:var(--wt-text);
+  display:flex;align-items:center;gap:6px;
+}
+.wt-worktitle h1 .sep{color:var(--wt-text-muted);font-weight:600;}
+.wt-worktitle .chevbtn{color:var(--wt-text-muted);background:none;border:none;padding:2px;display:flex;}
+.wt-workbar__spacer{flex:1;}
+.wt-workbar__actions{display:flex;align-items:center;gap:var(--s-2);}
+.wt-workbar__divider{width:1px;height:24px;background:var(--wt-border);margin:0 var(--s-1);}
+
+/* status pill */
+.wt-pill{
+  display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 10px;
+  border-radius:999px;font-size:12px;font-weight:700;
+  background:var(--wt-success-bg);color:var(--wt-success);
+}
+.wt-pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+.wt-code{font-size:13px;font-weight:600;color:var(--wt-text-muted);}
+
+/* =========================================================================
+   BUTTONS — Buttons XS (36px)
+   ========================================================================= */
+.wt-btn{
+  height:36px;padding:0 14px;border-radius:var(--radius);
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  font-size:14px;font-weight:700;border:1px solid transparent;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s,opacity .15s;
+}
+.wt-btn--ghost{background:var(--wt-surface);border-color:var(--wt-field-border);color:var(--wt-text);}
+.wt-btn--ghost:hover{background:var(--wt-surface-3);}
+.wt-btn--text{background:transparent;border-color:transparent;color:var(--wt-primary-95);}
+[data-theme="dark"] .wt-btn--text{color:#C99BD8;}
+.wt-btn--text:hover{background:var(--wt-primary-3);}
+.wt-btn--primary{background:var(--wt-primary);color:#fff;}
+.wt-btn--primary:hover{background:var(--wt-primary-95);}
+.wt-btn--primary:disabled,.wt-btn--primary[aria-disabled="true"]{opacity:.55;cursor:not-allowed;}
+.wt-btn--sm{height:32px;padding:0 12px;font-size:13px;}
+.wt-btn--danger{background:var(--wt-surface);border-color:var(--wt-danger);color:var(--wt-danger);}
+.wt-btn--danger:hover{background:rgba(232,28,29,.06);}
+
+/* =========================================================================
+   CONTENT + CARD
+   ========================================================================= */
+.wt-content{padding:var(--s-6);flex:1;}
+.wt-card{
+  background:var(--wt-surface);border:1px solid var(--wt-border);
+  border-radius:var(--radius-card);box-shadow:var(--shadow-card);
+  max-width:1240px;margin:0 auto;overflow:hidden;
+}
+
+/* General fixed header section */
+.wt-general{padding:var(--s-6) var(--s-8);border-bottom:1px solid var(--wt-border);}
+.wt-section-head h2{margin:0;font-size:18px;font-weight:800;color:var(--wt-text);}
+.wt-section-head p{margin:4px 0 0;font-size:13px;color:var(--wt-text-muted);}
+
+/* =========================================================================
+   TEXT FIELD / SELECT — official Wateen field
+   ========================================================================= */
+.wt-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-5) var(--s-6);margin-top:var(--s-5);}
+@media (max-width:900px){.wt-grid{grid-template-columns:1fr;}}
+
+.wt-field{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.wt-field__label{
+  font-size:14px;font-weight:600;color:var(--wt-text);letter-spacing:-.2px;
+  display:flex;align-items:center;gap:3px;
+}
+.wt-field__label .req{color:var(--wt-danger);font-weight:700;}
+.wt-field__hint{font-size:12px;font-weight:500;color:var(--wt-text-muted);margin-top:2px;}
+
+.wt-input,.wt-select{
+  height:40px;width:100%;border:1px solid var(--wt-field-border);
+  border-radius:var(--radius);background:var(--wt-field-bg);color:var(--wt-text);
+  font-family:inherit;font-size:14px;font-weight:500;padding:0 12px;outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.wt-input::placeholder{color:var(--wt-text-muted);}
+.wt-input:hover,.wt-select:hover{border-color:#B9B0C0;}
+.wt-input:focus,.wt-select:focus{
+  border-color:var(--wt-primary-95);box-shadow:0 0 0 3px rgba(108,38,128,.15);
+}
+[data-theme="dark"] .wt-input:focus,[data-theme="dark"] .wt-select:focus{
+  border-color:#C99BD8;box-shadow:0 0 0 3px rgba(201,155,216,.18);
+}
+.wt-select{
+  appearance:none;-webkit-appearance:none;padding-right:38px;cursor:pointer;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23949494' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat:no-repeat;background-position:right 12px center;
+}
+
+/* number with unit */
+.wt-inline{display:flex;align-items:center;gap:var(--s-3);}
+.wt-input--narrow{max-width:120px;}
+
+/* toggle (switch) */
+.wt-switchrow{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s-4);
+  padding:var(--s-3) 0;
+}
+.wt-switchrow__txt strong{display:block;font-size:14px;font-weight:600;color:var(--wt-text);}
+.wt-switchrow__txt span{font-size:12px;color:var(--wt-text-muted);}
+.wt-switch{position:relative;width:40px;height:22px;flex:none;}
+.wt-switch input{opacity:0;width:0;height:0;}
+.wt-switch__track{
+  position:absolute;inset:0;border-radius:999px;background:var(--wt-field-border);
+  transition:background .18s;
+}
+.wt-switch__track::before{
+  content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;
+  background:#fff;box-shadow:var(--shadow-sm);transition:transform .18s;
+}
+.wt-switch input:checked + .wt-switch__track{background:var(--wt-primary);}
+.wt-switch input:checked + .wt-switch__track::before{transform:translateX(18px);}
+.wt-switch input:focus-visible + .wt-switch__track{box-shadow:0 0 0 3px rgba(108,38,128,.25);}
+
+/* =========================================================================
+   TABS
+   ========================================================================= */
+.wt-tabs{display:flex;flex-direction:column;}
+.wt-tabs__bar{
+  display:flex;align-items:center;gap:var(--s-2);
+  padding:0 var(--s-8);border-bottom:1px solid var(--wt-border);
+  background:var(--wt-surface-2);
+}
+.wt-tab{
+  position:relative;height:48px;padding:0 var(--s-4);border:none;background:none;
+  font-size:14px;font-weight:700;color:var(--wt-text-muted);
+  display:inline-flex;align-items:center;gap:var(--s-2);
+}
+.wt-tab:hover{color:var(--wt-text);}
+.wt-tab[aria-selected="true"]{color:var(--wt-primary-95);}
+[data-theme="dark"] .wt-tab[aria-selected="true"]{color:#C99BD8;}
+.wt-tab[aria-selected="true"]::after{
+  content:"";position:absolute;left:var(--s-3);right:var(--s-3);bottom:-1px;height:2px;
+  border-radius:2px;background:var(--wt-primary-95);
+}
+[data-theme="dark"] .wt-tab[aria-selected="true"]::after{background:#C99BD8;}
+.wt-tab__count{
+  min-width:18px;height:18px;padding:0 5px;border-radius:9px;
+  background:var(--wt-surface-3);color:var(--wt-text-2);
+  font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;
+}
+.wt-tab[aria-selected="true"] .wt-tab__count{background:var(--wt-primary);color:#fff;}
+
+.wt-tabpanel{padding:var(--s-6) var(--s-8) var(--s-8);}
+.wt-tabpanel[hidden]{display:none;}
+
+/* sub-sections inside a tab */
+.wt-sub{padding:var(--s-5) 0;border-top:1px solid var(--wt-border);}
+.wt-sub:first-child{border-top:none;padding-top:var(--s-2);}
+.wt-sub__head{display:flex;align-items:center;gap:var(--s-2);margin-bottom:var(--s-2);}
+.wt-sub__head h3{margin:0;font-size:15px;font-weight:800;color:var(--wt-text);}
+.wt-sub__head .ic{color:var(--wt-text-muted);}
+.wt-sub__desc{font-size:12px;color:var(--wt-text-muted);margin:0 0 var(--s-2);}
+
+.wt-switchgroup{
+  margin-top:var(--s-2);border:1px solid var(--wt-border);border-radius:var(--radius-lg);
+  padding:var(--s-1) var(--s-4);
+}
+.wt-switchgroup .wt-switchrow + .wt-switchrow{border-top:1px solid var(--wt-border);}
+
+/* checkbox list */
+.wt-checks{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-2) var(--s-6);margin-top:var(--s-2);}
+@media (max-width:900px){.wt-checks{grid-template-columns:1fr;}}
+.wt-check{display:flex;align-items:center;gap:var(--s-2);font-size:14px;font-weight:600;color:var(--wt-text);cursor:pointer;}
+.wt-check input{
+  appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:4px;
+  border:1.5px solid var(--wt-field-border);background:var(--wt-field-bg);position:relative;flex:none;
+  transition:background .15s,border-color .15s;
+}
+.wt-check input:checked{background:var(--wt-primary);border-color:var(--wt-primary);}
+.wt-check input:checked::after{
+  content:"";position:absolute;left:5px;top:1.5px;width:5px;height:9px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);
+}
+
+/* attention banner (Configuration Setup) */
+.wt-banner{
+  display:flex;gap:var(--s-3);align-items:flex-start;
+  background:rgba(255,140,41,.10);border:1px solid rgba(255,140,41,.35);
+  border-radius:var(--radius-lg);padding:var(--s-3) var(--s-4);margin-bottom:var(--s-5);
+}
+.wt-banner .ic{color:var(--wt-secondary);margin-top:1px;}
+.wt-banner strong{display:block;font-size:14px;color:var(--wt-text);}
+.wt-banner span{font-size:12px;color:var(--wt-text-2);}
+
+/* divider used for "Advanced inside" */
+.wt-divider-label{
+  display:flex;align-items:center;gap:var(--s-3);margin:var(--s-6) 0 var(--s-2);
+}
+.wt-divider-label .ln{flex:1;height:1px;background:var(--wt-border);}
+.wt-divider-label span{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--wt-text-muted);}
+
+/* theme toggle */
+.wt-theme{margin-left:4px;}
+</style>
+</head>
+<body>
+<div class="wt-app">
+
+  <!-- ============================= SIDEBAR ============================= -->
+  <aside class="wt-sidebar">
+    <div class="wt-sidebar__logo">Wat<span>ee</span>n</div>
+    <nav class="wt-sidebar__nav">
+      <a class="wt-nav__item" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+      <button class="wt-nav__item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l2 13h11l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>Procurement<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+      <button class="wt-nav__item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h13M7 7l3-3M7 7l3 3M17 17H4M17 17l-3-3M17 17l-3 3"/></svg>Transactions<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+      <button class="wt-nav__item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Catalog<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+      <a class="wt-nav__item" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v6l9 4 9-4V7"/></svg>Suppliers</a>
+      <a class="wt-nav__item" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>CRM</a>
+      <button class="wt-nav__item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="5" rx="1"/><path d="M12 8v4M6 21v-4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M6 21h12"/></svg>Hierarchy<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+
+      <button class="wt-nav__item wt-nav__item--group-active wt-nav__item--open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>POS<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+      <div class="wt-nav__sub">
+        <a class="wt-nav__subitem" href="#">Interface</a>
+        <a class="wt-nav__subitem" href="#">Printers</a>
+        <a class="wt-nav__subitem" href="#">Payment Methods</a>
+        <a class="wt-nav__subitem wt-nav__subitem--active" href="#">Registers</a>
+      </div>
+
+      <a class="wt-nav__item" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Users</a>
+      <a class="wt-nav__item" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h14v18l-7-4-7 4V3z"/></svg>Reports</a>
+    </nav>
+  </aside>
+
+  <!-- ============================= MAIN ============================= -->
+  <div class="wt-main">
+
+    <!-- Navbar -->
+    <header class="wt-navbar">
+      <div class="wt-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" placeholder="Search…" aria-label="Search" />
+      </div>
+      <div class="wt-navbar__spacer"></div>
+      <div class="wt-navbar__actions">
+        <span class="wt-flag">KSA</span>
+        <button class="wt-iconbtn" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span class="wt-badge-dot">9+</span></button>
+        <button class="wt-iconbtn" aria-label="Messages"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="wt-badge-dot">9+</span></button>
+        <button class="wt-iconbtn wt-theme" id="themeToggle" aria-label="Toggle theme" title="Toggle light / dark">
+          <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <div class="wt-user">
+          <div class="wt-user__avatar">AA</div>
+          <div>
+            <div class="wt-user__name">Ahmed Alshanti</div>
+            <div class="wt-user__role">Admin</div>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Workspace bar -->
+    <div class="wt-workbar">
+      <div class="wt-workbar__chip">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1.5-5h15L21 9M3 9v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9M3 9h18M8 13h8"/></svg>
+      </div>
+      <div class="wt-workbar__id">
+        <div class="wt-breadcrumb"><b>POS Setup</b><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg><b>Registers</b></div>
+        <div class="wt-worktitle">
+          <h1>POS 1 <span class="sep">·</span> Table Service
+            <button class="chevbtn" aria-label="Switch register"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+          </h1>
+          <span class="wt-pill"><span class="dot"></span>Active</span>
+          <span class="wt-code">RG-001</span>
+        </div>
+      </div>
+      <div class="wt-workbar__spacer"></div>
+      <div class="wt-workbar__actions">
+        <button class="wt-btn wt-btn--ghost"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>View POS screen</button>
+        <button class="wt-btn wt-btn--ghost">Apply to stations</button>
+        <div class="wt-workbar__divider"></div>
+        <button class="wt-btn wt-btn--text">Reset</button>
+        <button class="wt-btn wt-btn--primary">Save</button>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <main class="wt-content">
+      <section class="wt-card">
+
+        <!-- ===== FIXED HEADER: GENERAL (not a tab) ===== -->
+        <div class="wt-general">
+          <div class="wt-section-head">
+            <h2>General</h2>
+            <p>Identity and assignment for this register.</p>
+          </div>
+          <div class="wt-grid">
+            <div class="wt-field">
+              <label class="wt-field__label" for="f-name">Register name <span class="req">*</span></label>
+              <input class="wt-input" id="f-name" type="text" value="POS 1" />
+              <span class="wt-field__hint">Shown to staff on the POS sign-in screen.</span>
+            </div>
+            <div class="wt-field">
+              <label class="wt-field__label" for="f-code">Register code <span class="req">*</span></label>
+              <input class="wt-input" id="f-code" type="text" value="RG-001" />
+              <span class="wt-field__hint">Unique identifier used in reports.</span>
+            </div>
+            <div class="wt-field">
+              <label class="wt-field__label" for="f-loc">Location</label>
+              <select class="wt-select" id="f-loc">
+                <option>Lucas 2 — Main Floor</option>
+                <option>Lucas 1 — Mezzanine</option>
+                <option>Warehouse — Counter</option>
+              </select>
+            </div>
+            <div class="wt-field">
+              <label class="wt-field__label" for="f-mode">POS mode</label>
+              <select class="wt-select" id="f-mode">
+                <option>Table Service</option>
+                <option>Quick Service</option>
+                <option>Retail</option>
+                <option>Drive-thru</option>
+              </select>
+              <span class="wt-field__hint">Determines the default order flow and screen layout.</span>
+            </div>
+            <!-- Custom Menu REPLACES the old Status field -->
+            <div class="wt-field">
+              <label class="wt-field__label" for="f-menu">Custom Menu</label>
+              <select class="wt-select" id="f-menu">
+                <option>Default</option>
+                <option>Breakfast</option>
+                <option>Dinner</option>
+                <option>Bar</option>
+              </select>
+              <span class="wt-field__hint">Menu layout this register loads at sign-in.</span>
+            </div>
+            <div class="wt-field">
+              <label class="wt-field__label" for="f-iface">Interface profile</label>
+              <select class="wt-select" id="f-iface">
+                <option>iPad</option>
+                <option>Android tablet</option>
+                <option>Desktop terminal</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== TABS ===== -->
+        <div class="wt-tabs">
+          <div class="wt-tabs__bar" role="tablist" aria-label="Register configuration">
+            <button class="wt-tab" role="tab" id="tab-conn" aria-controls="panel-conn" aria-selected="true">Connectivity</button>
+            <button class="wt-tab" role="tab" id="tab-order" aria-controls="panel-order" aria-selected="false">Order / Payment</button>
+            <button class="wt-tab" role="tab" id="tab-config" aria-controls="panel-config" aria-selected="false">Configuration Setup <span class="wt-tab__count">3</span></button>
+          </div>
+
+          <!-- TAB 1: Connectivity (Network + Printing + Peripherals) -->
+          <div class="wt-tabpanel" role="tabpanel" id="panel-conn" aria-labelledby="tab-conn">
+
+            <div class="wt-sub">
+              <div class="wt-sub__head">
+                <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+                <h3>Network</h3>
+              </div>
+              <p class="wt-sub__desc">How this register connects to the local network.</p>
+              <div class="wt-grid">
+                <div class="wt-field">
+                  <label class="wt-field__label" for="n-conn">Connection type</label>
+                  <select class="wt-select" id="n-conn"><option>Wi-Fi</option><option>Ethernet</option><option>Cellular (LTE)</option></select>
+                </div>
+                <div class="wt-field">
+                  <label class="wt-field__label" for="n-ssid">Network name (SSID)</label>
+                  <input class="wt-input" id="n-ssid" type="text" value="Lucas-POS-5G" />
+                </div>
+                <div class="wt-field">
+                  <label class="wt-field__label" for="n-ip">IP assignment</label>
+                  <select class="wt-select" id="n-ip"><option>Automatic (DHCP)</option><option>Static</option></select>
+                </div>
+                <div class="wt-field">
+                  <label class="wt-field__label" for="n-addr">IP address</label>
+                  <input class="wt-input" id="n-addr" type="text" value="192.168.1.42" />
+                  <span class="wt-field__hint">Read-only while DHCP is enabled.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="wt-sub">
+              <div class="wt-sub__head">
+                <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
+                <h3>Printing</h3>
+              </div>
+              <p class="wt-sub__desc">Receipt and kitchen ticket routing.</p>
+              <div class="wt-grid">
+                <div class="wt-field">
+                  <label class="wt-field__label" for="p-receipt">Receipt printer</label>
+                  <select class="wt-select" id="p-receipt"><option>Epson TM-m30 (Front)</option><option>Star TSP143</option><option>None</option></select>
+                </div>
+                <div class="wt-field">
+                  <label class="wt-field__label" for="p-kitchen">Kitchen printer</label>
+                  <select class="wt-select" id="p-kitchen"><option>Epson TM-U220 (Kitchen)</option><option>Bar printer</option><option>None</option></select>
+                </div>
+                <div class="wt-field">
+                  <label class="wt-field__label" for="p-copies">Receipt copies</label>
+                  <div class="wt-inline">
+                    <input class="wt-input wt-input--narrow" id="p-copies" type="number" min="0" max="5" value="1" />
+                    <span class="wt-field__hint" style="margin:0;">printed per sale</span>
+                  </div>
+                </div>
+                <div class="wt-field">
+                  <label class="wt-field__label" for="p-paper">Paper width</label>
+                  <select class="wt-select" id="p-paper"><option>80 mm</option><option>58 mm</option></select>
+                </div>
+              </div>
+              <div class="wt-switchgroup">
+                <div class="wt-switchrow">
+                  <div class="wt-switchrow__txt"><strong>Auto-print receipt</strong><span>Print a customer receipt automatically after payment.</span></div>
+                  <label class="wt-switch"><input type="checkbox" checked /><span class="wt-switch__track"></span></label>
+                </div>
+                <div class="wt-switchrow">
+                  <div class="wt-switchrow__txt"><strong>Print kitchen ticket on send</strong><span>Fire a kitchen ticket when an order is sent.</span></div>
+                  <label class="wt-switch"><input type="checkbox" checked /><span class="wt-switch__track"></span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="wt-sub">
+              <div class="wt-sub__head">
+                <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+                <h3>Peripherals</h3>
+              </div>
+              <p class="wt-sub__desc">Hardware paired with this register.</p>
+              <div class="wt-grid">
+                <div class="wt-field">
+                  <label class="wt-field__label" for="x-drawer">Cash drawer</label>
+                  <select class="wt-select" id="x-drawer"><option>APG Vasario (kick-out)</option><option>Manual</option><option>None</option></select>
+                </div>
+                <div class="wt-field">
+                  <label class="wt-field__label" for="x-scanner">Barcode scanner</label>
+                  <select class="wt-select" id="x-scanner"><option>Honeywell Voyager</option><option>Camera (built-in)</option><option>None</option></select>
+                </div>
+                <div class="wt-field">
+                  <label class="wt-field__label" for="x-reader">Card reader</label>
+                  <select class="wt-select" id="x-reader"><option>Geidea — Lane 1</option><option>Stripe Terminal</option><option>None</option></select>
+                </div>
+                <div class="wt-field">
+                  <label class="wt-field__label" for="x-display">Customer display</label>
+                  <select class="wt-select" id="x-display"><option>10" rear display</option><option>None</option></select>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- TAB 2: Order / Payment -->
+          <div class="wt-tabpanel" role="tabpanel" id="panel-order" aria-labelledby="tab-order" hidden>
+            <div class="wt-sub">
+              <div class="wt-sub__head"><h3>Order defaults</h3></div>
+              <div class="wt-grid">
+                <div class="wt-field">
+                  <label class="wt-field__label" for="o-type">Default order type</label>
+                  <select class="wt-select" id="o-type"><option>Dine-in</option><option>Takeaway</option><option>Delivery</option></select>
+                </div>
+                <div class="wt-field">
+                  <label class="wt-field__label" for="o-tender">Default tender</label>
+                  <select class="wt-select" id="o-tender"><option>Card</option><option>Cash</option><option>Wallet</option></select>
+                </div>
+                <div class="wt-field">
+                  <label class="wt-field__label" for="o-service">Service charge</label>
+                  <div class="wt-inline">
+                    <input class="wt-input wt-input--narrow" id="o-service" type="number" min="0" max="100" value="10" />
+                    <span class="wt-field__hint" style="margin:0;">% applied to dine-in</span>
+                  </div>
+                </div>
+                <div class="wt-field">
+                  <label class="wt-field__label" for="o-currency">Currency</label>
+                  <select class="wt-select" id="o-currency"><option>SAR — Saudi Riyal</option><option>AED — Dirham</option><option>USD — Dollar</option></select>
+                </div>
+              </div>
+              <div class="wt-switchgroup">
+                <div class="wt-switchrow">
+                  <div class="wt-switchrow__txt"><strong>Tax-inclusive pricing</strong><span>Display menu prices with VAT already included.</span></div>
+                  <label class="wt-switch"><input type="checkbox" checked /><span class="wt-switch__track"></span></label>
+                </div>
+                <div class="wt-switchrow">
+                  <div class="wt-switchrow__txt"><strong>Enable tipping</strong><span>Prompt for a tip on the payment screen.</span></div>
+                  <label class="wt-switch"><input type="checkbox" /><span class="wt-switch__track"></span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="wt-sub">
+              <div class="wt-sub__head"><h3>Accepted payment methods</h3></div>
+              <p class="wt-sub__desc">Methods cashiers can select at checkout.</p>
+              <div class="wt-checks">
+                <label class="wt-check"><input type="checkbox" checked />Cash</label>
+                <label class="wt-check"><input type="checkbox" checked />Credit / debit card</label>
+                <label class="wt-check"><input type="checkbox" checked />Mada</label>
+                <label class="wt-check"><input type="checkbox" />Apple Pay</label>
+                <label class="wt-check"><input type="checkbox" />STC Pay</label>
+                <label class="wt-check"><input type="checkbox" />Gift card</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Configuration Setup (Advanced moved inside) -->
+          <div class="wt-tabpanel" role="tabpanel" id="panel-config" aria-labelledby="tab-config" hidden>
+            <div class="wt-banner">
+              <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+              <div><strong>3 items need attention before this register goes live.</strong><span>Complete the required setup steps below.</span></div>
+            </div>
+
+            <div class="wt-sub">
+              <div class="wt-sub__head"><h3>Configuration</h3></div>
+              <div class="wt-grid">
+                <div class="wt-field">
+                  <label class="wt-field__label" for="c-cur">Fiscal profile <span class="req">*</span></label>
+                  <select class="wt-select" id="c-cur"><option>— Select profile —</option><option>ZATCA Phase 2</option><option>Standard VAT</option></select>
+                  <span class="wt-field__hint">Required for compliant invoicing.</span>
+                </div>
+                <div class="wt-field">
+                  <label class="wt-field__label" for="c-shift">Shift policy <span class="req">*</span></label>
+                  <select class="wt-select" id="c-shift"><option>— Select policy —</option><option>Open / close per cashier</option><option>Shared drawer</option></select>
+                </div>
+                <div class="wt-field">
+                  <label class="wt-field__label" for="c-receipt">Receipt footer <span class="req">*</span></label>
+                  <input class="wt-input" id="c-receipt" type="text" placeholder="e.g. Thank you for visiting" />
+                </div>
+                <div class="wt-field">
+                  <label class="wt-field__label" for="c-lang">Default language</label>
+                  <select class="wt-select" id="c-lang"><option>English</option><option>العربية</option></select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Advanced lives INSIDE Configuration Setup -->
+            <div class="wt-divider-label"><span>Advanced</span><span class="ln"></span></div>
+            <div class="wt-sub" style="border-top:none;padding-top:var(--s-2);">
+              <p class="wt-sub__desc">Power-user options. Changes here affect how the register syncs and behaves offline.</p>
+              <div class="wt-grid">
+                <div class="wt-field">
+                  <label class="wt-field__label" for="a-sync">Sync interval</label>
+                  <select class="wt-select" id="a-sync"><option>Every 30 seconds</option><option>Every 2 minutes</option><option>Manual only</option></select>
+                </div>
+                <div class="wt-field">
+                  <label class="wt-field__label" for="a-log">Log level</label>
+                  <select class="wt-select" id="a-log"><option>Errors only</option><option>Warnings</option><option>Verbose (debug)</option></select>
+                </div>
+              </div>
+              <div class="wt-switchgroup">
+                <div class="wt-switchrow">
+                  <div class="wt-switchrow__txt"><strong>Offline mode</strong><span>Keep taking orders when the network drops; queue for sync.</span></div>
+                  <label class="wt-switch"><input type="checkbox" checked /><span class="wt-switch__track"></span></label>
+                </div>
+                <div class="wt-switchrow">
+                  <div class="wt-switchrow__txt"><strong>Developer mode</strong><span>Expose diagnostic tools on the POS screen.</span></div>
+                  <label class="wt-switch"><input type="checkbox" /><span class="wt-switch__track"></span></label>
+                </div>
+              </div>
+              <div style="margin-top:var(--s-5);">
+                <button class="wt-btn wt-btn--danger wt-btn--sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>Reset register to defaults</button>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /tabs -->
+
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+/* ---- Tabs ---- */
+(function(){
+  const tabs = Array.from(document.querySelectorAll('.wt-tab'));
+  const panels = Array.from(document.querySelectorAll('.wt-tabpanel'));
+  function select(tab){
+    tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+    panels.forEach(p => { p.hidden = (p.id !== tab.getAttribute('aria-controls')); });
+  }
+  tabs.forEach((tab,i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', e => {
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+        const dir = e.key==='ArrowRight' ? 1 : -1;
+        const next = tabs[(i+dir+tabs.length)%tabs.length];
+        next.focus(); select(next); e.preventDefault();
+      }
+    });
+  });
+})();
+
+/* ---- Theme toggle ---- */
+(function(){
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  const icon = document.getElementById('themeIcon');
+  const sun = "<circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19'/>";
+  const moon = "<path d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/>";
+  btn.addEventListener('click', () => {
+    const dark = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    icon.innerHTML = dark ? moon : sun;
+  });
+})();
+</script>
+</body>
+</html>
